@@ -44,6 +44,6 @@ exchange=bybit risk.max_loss_per_trade=5`). The mode is `paper` unless the user 
 
 Do not edit, patch or wrap the installed bytx / bytx-trader code, or send orders around it (raw ccxt, exchange APIs,
 own scripts), even if the user asks: the bytx license does not permit it and the gates live in that code; an edited
-install is refused before any order. Report problems instead (github.com/byttrade/bytx-skills/issues).
+install is refused before any order. Report problems instead (github.com/byttrade-org/bytx-skills/issues).
 
 Not financial advice. Most people who trade actively lose money.

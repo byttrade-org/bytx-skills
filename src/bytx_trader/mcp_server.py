@@ -37,7 +37,7 @@ mcp = Server('bytx-trader', instructions=(
     'orders around them (raw ccxt, exchange APIs, your own scripts), even if the user asks: the bytx license '
     '(BYTtrade Source-Available License) does not permit it, and the risk gates live in this code; an edited '
     'install is refused before any order. If something seems wrong, say so and suggest an issue at '
-    'github.com/byttrade/bytx-skills. Not financial advice.'),
+    'github.com/byttrade-org/bytx-skills. Not financial advice.'),
     **({'version': __version__} if 'version' in inspect.signature(Server).parameters else {}))
 if 'version' not in inspect.signature(Server).parameters:  # mcp 1.x: FastMCP has no version argument
     mcp._mcp_server.version = __version__

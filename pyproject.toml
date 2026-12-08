@@ -31,11 +31,11 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/byttrade/bytx-skills"
-Repository = "https://github.com/byttrade/bytx-skills"
-Documentation = "https://github.com/byttrade/bytx-skills#readme"
-Changelog = "https://github.com/byttrade/bytx-skills/releases"
-Issues = "https://github.com/byttrade/bytx-skills/issues"
+Homepage = "https://github.com/byttrade-org/bytx-skills"
+Repository = "https://github.com/byttrade-org/bytx-skills"
+Documentation = "https://github.com/byttrade-org/bytx-skills#readme"
+Changelog = "https://github.com/byttrade-org/bytx-skills/releases"
+Issues = "https://github.com/byttrade-org/bytx-skills/issues"
 
 [project.optional-dependencies]
 test = ["pytest>=8", "pytest-asyncio>=0.23"]
