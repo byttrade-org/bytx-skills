@@ -57,7 +57,7 @@ def notice(fetch: Callable[[str], list[str]] = pypi_releases, now: Optional[floa
         if latest and _ver(latest) > _ver(mine):
             msgs.append(f'bytx-trader {latest} is out (you run {mine})')
         lib = version('bytx')
-        # only the series bytx-trader allows (<0.3 today); a new series arrives with a new bytx-trader
+        # only the series bytx-trader allows (<0.4 today); a new series arrives with a new bytx-trader
         lib_latest = newest(fetch('bytx'), _ver(lib)[:2])
         if lib_latest and _ver(lib_latest) > _ver(lib):
             msgs.append(f'bytx {lib_latest} is out (you run {lib})')

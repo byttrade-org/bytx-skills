@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       bytx:
-        description: 'bytx to test instead of the newest release, e.g. git+https://github.com/byttrade-org/bytx@dev or bytx==0.2.5'
+        description: 'bytx to test instead of the newest release, e.g. git+https://github.com/byttrade-org/bytx@dev or bytx==0.3.1'
         required: false
         default: ''
 
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   test:
-    name: py${{ matrix.python }}, ${{ inputs.bytx || 'newest bytx allowed (<0.3)' }}
+    name: py${{ matrix.python }}, ${{ inputs.bytx || 'newest bytx allowed (<0.4)' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -42,7 +42,7 @@ jobs:
 
   next-series:
     # Informational: does the newest bytx outside the allowed range (the next series) still pass?
-    # Red here means: fix the pack before widening `bytx<0.3`, not that users are broken.
+    # Red here means: fix the pack before widening `bytx<0.4`, not that users are broken.
     if: ${{ !inputs.bytx }}
     runs-on: ubuntu-latest
     continue-on-error: true
