@@ -362,6 +362,26 @@ async def test_demo_close_cancels_leftover_tp_sl_only_when_flat(env, monkeypatch
     assert other.canceled == []
 
 
+async def test_close_of_unknown_outcome_is_checked_by_the_position(env, monkeypatch):
+    t = {'kind': 'close', 'symbol': SYM, 'side': 'long', 'size': 0.03, 'mode': 'demo', 'risk_usdt': 0}
+    t['id'] = trade.fingerprint(t)
+
+    class Ex(_Ex):
+        async def sell(self, symbol, size=None, reduce_only=False):
+            # bytx 0.3: a remainder below the minimum is closed whole, without a client_id
+            raise OrderStatusUnknown('timeout', details={'reconcile': 'position', 'client_id_sent': False})
+
+    _demo_with(monkeypatch, Ex())
+    core.write('orders.json', [t])
+    core.write('state/broker.json', {'log': [], 'positions': {SYM: {'side': 'long', 'size': 0.03, 'mode': 'demo'}}})
+    trade.risk_check()
+    out = await trade.confirm(trade.execute(1)['confirm_token'], 'yes')
+    assert out['status'] == 'unknown' and 'Run positions' in out['text'] and 'reconcile' not in out['text']
+    rec = await trade.reconcile(out['client_id'])            # the id was never sent: not "not on the exchange, send again"
+    assert rec['status'] == 'unknown' and 'run positions' in rec['text']
+    assert core.read('state/broker.json')['positions']       # still recorded until the exchange says it is gone
+
+
 def test_client_id_fits_every_exchange():
     from bytx.order_params import client_id_format
     from bytx.testing import CCXT_IDS

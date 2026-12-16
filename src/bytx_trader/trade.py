@@ -233,9 +233,12 @@ async def confirm(confirm_token: str, user_reply: str) -> dict:
                        'average': r.average, 'risk': r.risk, 'warnings': list(r.warnings)}
         except OrderStatusUnknown as e:
             _record({**base, 'status': 'unknown', 'client_id': cid, 'ticket': t})
+            # a close carries no client_id of ours (bytx 0.3 closes some remainders whole, without any): the position tells
+            how = ('Run positions to see whether the position is still open' if t['kind'] == 'close'
+                   else f'Run reconcile for client_id {cid}')
             return {'status': 'unknown', 'client_id': cid, 'text':
                     f'The exchange did not say whether the order went through ({e}). It is NOT resent. '
-                    f'Run reconcile for client_id {cid} before doing anything else.'}
+                    f'{how} before doing anything else.'}
         except BytxError as e:
             _record({**base, 'status': 'failed', 'error': f'{type(e).__name__}: {e}'})
             raise
@@ -363,6 +366,8 @@ async def reconcile(client_id: str) -> dict:
         raise ValueError(f'no order with client_id {client_id} in the log')
     if cfg['mode'] == 'paper':
         return {'status': entry['status'], 'text': 'paper orders never reach an exchange; nothing to reconcile'}
+    if entry['kind'] == 'close':
+        return {'status': entry['status'], 'text': 'a close is checked by the position, not by client_id: run positions'}
     from bytx.errors import OrderNotFound
     t = entry.get('ticket') or {}
     async with core.open_exchange(cfg, 'trade') as ex:
