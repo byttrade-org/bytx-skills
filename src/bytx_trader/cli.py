@@ -64,7 +64,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser('reconcile', help='find an order of unknown outcome by client_id').add_argument('client_id')
     sub.add_parser('settings', help='show settings, or change: settings exchange=bybit risk.max_loss_per_trade=5'
                    ).add_argument('changes', nargs='*')
+    sub.add_parser('mcp', help='start the MCP server (stdio), same as bytx-trader-mcp')
     a = p.parse_args(argv)
+    if a.cmd == 'mcp':
+        from . import mcp_server
+        mcp_server.main()
+        return 0
 
     calls = {
         'scan': lambda: market.scan(a.top, a.symbols or None),
