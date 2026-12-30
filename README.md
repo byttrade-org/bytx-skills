@@ -2,6 +2,8 @@
 
 **English** | [Русский](docs/README.ru.md)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-byttrade-org-bytx-skills-ef6d9075/badge.svg)](https://www.tensorblock.co/mcp/servers/github-byttrade-org-bytx-skills-ef6d9075)
+
 Eight steps for one crypto trade, from "what's moving" to the order: scan the perps, read funding and open interest,
 time the entry, plan the exit, replay the rest of the session 10,000 times, size the position from the money you
 are ready to lose, check it against your limits, and send it — paper by default, never without your yes.
