@@ -2,6 +2,8 @@
 
 [English](../README.md) | **Русский**
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-byttrade-org-bytx-skills-ef6d9075/badge.svg)](https://www.tensorblock.co/mcp/servers/github-byttrade-org-bytx-skills-ef6d9075)
+
 Восемь шагов одной сделки на криптобирже: просканировать перпетуалы, посмотреть фандинг и открытый интерес,
 дождаться входа, спланировать выход, 10 000 раз переиграть остаток сессии, посчитать объём от суммы, которой готовы
 рискнуть, проверить по своим лимитам и отправить — по умолчанию на бумажный счёт и никогда без вашего «да».
