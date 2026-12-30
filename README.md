@@ -35,7 +35,7 @@ failed to start? It may not see `uvx`: put the full path from `which uvx` in `"c
 **Claude only, on top of that:**
 
 ```
-/plugin marketplace add byttrade/bytx-skills
+/plugin marketplace add byttrade-org/bytx-skills
 /plugin install bytx-trader@bytx-skills
 ```
 
@@ -136,3 +136,5 @@ how to use it, and you alone bear every loss, missed profit or other consequence
 the software, the data, an exchange or an AI assistant. Test it yourself — on paper, then on an exchange demo account —
 and only once you are satisfied that it works for you, use it with real money, in amounts you can afford to lose.
 The authors and BYTtrade are not liable for any trading results.</sub>
+
+<!-- mcp-name: com.byttrade/bytx-trader -->
