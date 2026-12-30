@@ -1,0 +1,11 @@
+# bytx-trader (bytx-skills)
+
+> An MCP server, a CLI and Claude skills by BYTtrade for one crypto perpetuals trade, step by step: scan, funding and open interest, entry, exit, session replay, position size from the money at risk, risk check, order. Paper trading on the live order book by default: no keys and no signup. No order is sent without the user's own yes.
+
+Install in any MCP client: `uvx --from bytx-trader@latest bytx-trader-mcp`, or `pip install bytx-trader`. Python 3.10+. License: MIT. It depends on the bytx library, which has a source-available license (free to use, not OSI open source). Not financial advice; most people who trade actively lose money.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/byttrade-org/bytx-skills/main/README.md): install, steps, a worked example, modes and safety gates
+- [Client configs](https://github.com/byttrade-org/bytx-skills/tree/main/mcp-configs): Claude Desktop, Claude Code, Cursor, generic
+- [bytx library](https://raw.githubusercontent.com/byttrade-org/bytx/main/llms.txt): the exchange SDK underneath
